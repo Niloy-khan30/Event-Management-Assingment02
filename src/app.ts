@@ -6,9 +6,9 @@ import { bookingsRoute } from "./modules/bookings/bookings.route";
 import config from "./config/env";
 
 const app : Application = express()
-const port = config.port
 
-initDB()
+
+
 
 app.use(express.json())
 
@@ -27,6 +27,7 @@ app.use("/api/v1/auth", authRoute)
 app.use("/api/v1/events", eventRoute)
 app.use("/api/v1/bookings", bookingsRoute)
 
+export default app
 
 
 
@@ -48,6 +49,4 @@ app.use("/api/v1/bookings", bookingsRoute)
 
 
 
-app.listen(port, ()=>{
-    console.log('Server is listening at port :',port)
-})
+
